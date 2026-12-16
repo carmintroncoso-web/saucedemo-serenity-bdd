@@ -1,0 +1,25 @@
+name: Compra SauceDemo con Serenity
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Ejecutar la prueba y generar el reporte
+        run: mvn -B -ntp clean verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-serenity-saucedemo
+          path: |
+            target/site/serenity/
+            target/failsafe-reports/
+

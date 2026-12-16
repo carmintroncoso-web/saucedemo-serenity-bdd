@@ -1,0 +1,25 @@
+EJERCICIO 1 | HALLAZGOS Y CONCLUSIONES
+
+Cobertura implementada
+El escenario se autentica con el usuario público standard_user, añade
+Sauce Labs Backpack y Sauce Labs Bike Light y comprueba que el carrito
+tiene una unidad de cada producto. Completa el formulario con datos
+sintéticos, comprueba el resumen y valida el mensaje final de compra.
+
+Decisiones de automatización
+Se utilizaron atributos data-test para identificar los controles.
+Las esperas de Serenity se vinculan a los elementos de cada pantalla.
+La validación de la confirmación compara la frase completa sin distinguir
+mayúsculas y admite una exclamación final.
+
+Conclusión
+El escenario verifica el recorrido de compra y la consistencia entre la
+selección, el carrito y el resumen en SauceDemo. El reporte de Serenity
+permite ubicar el paso que falla y consultar las capturas de pantalla.
+
+Estado de la validación
+La ejecución contra SauceDemo quedó pendiente. En el entorno de preparación
+no se encontró JDK ni Maven en PATH y falló la resolución DNS de Maven Central.
+Los resultados descritos corresponden a verificaciones implementadas.
+El comando mvn clean verify genera la evidencia real al ejecutarse.
+
