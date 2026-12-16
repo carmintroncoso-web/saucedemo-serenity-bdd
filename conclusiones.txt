@@ -1,25 +1,37 @@
 EJERCICIO 1 | HALLAZGOS Y CONCLUSIONES
+Compra de dos productos en SauceDemo
 
-Cobertura implementada
-El escenario se autentica con el usuario público standard_user, añade
-Sauce Labs Backpack y Sauce Labs Bike Light y comprueba que el carrito
-tiene una unidad de cada producto. Completa el formulario con datos
-sintéticos, comprueba el resumen y valida el mensaje final de compra.
+Resultado verificado
+La ejecución local del 16/12/2026 terminó con BUILD SUCCESS. Maven Failsafe
+registró 1 prueba ejecutada, 0 fallos, 0 errores y 0 omitidas. El escenario
+tardó 11,21 segundos según el resumen de Failsafe.
 
-Decisiones de automatización
-Se utilizaron atributos data-test para identificar los controles.
-Las esperas de Serenity se vinculan a los elementos de cada pantalla.
-La validación de la confirmación compara la frase completa sin distinguir
-mayúsculas y admite una exclamación final.
+Validaciones completadas
+1. Acceso al inventario con el usuario público standard_user.
+2. Adición de Sauce Labs Backpack y Sauce Labs Bike Light al carrito.
+3. Visualización del carrito, con una unidad de cada producto.
+4. Diligenciamiento del formulario con datos de prueba y comprobación
+   de ambos productos en el resumen del pedido.
+5. Finalización de la compra y validación del mensaje de confirmación
+   «Thank you for your order!».
+
+Hallazgos y decisiones de automatización
+- Se validó la identidad y cantidad de los artículos en el carrito,
+  además de comprobar su presencia en el resumen del pedido.
+- Las acciones se localizaron mediante atributos data-test. Las esperas
+  de Serenity comprueban que el elemento esté listo antes de interactuar.
+- La aserción final comprueba la frase completa, admite diferencias
+  de mayúsculas y acepta el signo de exclamación al final.
 
 Conclusión
-El escenario verifica el recorrido de compra y la consistencia entre la
-selección, el carrito y el resumen en SauceDemo. El reporte de Serenity
-permite ubicar el paso que falla y consultar las capturas de pantalla.
+Se confirmó el flujo de compra de principio a fin para el usuario estándar
+y los dos productos seleccionados. El reporte de Serenity permite revisar
+el resultado de cada paso y las capturas de la ejecución. La cobertura
+corresponde al flujo exitoso solicitado en el ejercicio.
 
-Estado de la validación
-La ejecución contra SauceDemo quedó pendiente. En el entorno de preparación
-no se encontró JDK ni Maven en PATH y falló la resolución DNS de Maven Central.
-Los resultados descritos corresponden a verificaciones implementadas.
-El comando mvn clean verify genera la evidencia real al ejecutarse.
+Evidencia
+- Reporte HTML: target/site/serenity/index.html.
+- Resumen de Maven: target/failsafe-reports/qa.saucedemo.CompraIT.txt.
+- El flujo de GitHub Actions está configurado para guardar el reporte
+  y el resumen como evidencia-serenity-saucedemo.
 

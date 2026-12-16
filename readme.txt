@@ -1,36 +1,52 @@
 EJERCICIO 1 | COMPRA EN SAUCEDEMO CON SERENITY BDD
 
-Requisitos
-- JDK 25, Maven 3.9+, Google Chrome y acceso a Internet.
-- Comprueba java -version y mvn -version en una terminal.
+Objetivo
+Automatizar el flujo de compra de dos productos en SauceDemo con Serenity
+BDD, Cucumber, Selenium WebDriver y Java. La prueba utiliza la cuenta
+pública de demostración standard_user y datos sintéticos para el formulario.
 
-Ejecución
-1. Descomprime el ZIP o clona el repositorio público de la entrega.
-2. Abre una terminal en la carpeta que contiene pom.xml.
-3. Ejecuta mvn clean verify. Maven descarga las dependencias y Serenity
-   inicia Chrome en modo headless.
-4. Abre target/site/serenity/index.html. Selecciona el escenario
-   «Comprar dos productos con el usuario estándar» para revisar sus pasos
-   y las capturas. Conserva toda esa carpeta al compartir el reporte.
-5. Para ver el navegador en tu equipo, ejecuta
-   mvn clean verify "-Dheadless.mode=false"
-6. Si falla el escenario, revisa también target/failsafe-reports/.
+Requisitos
+- Git, JDK 17 o superior, Maven 3.9 o superior y Google Chrome.
+- Acceso a GitHub, Maven Central y https://www.saucedemo.com/.
+
+Ejecución local
+1. Clona el repositorio y entra en la carpeta que contiene pom.xml:
+
+   git clone https://github.com/carmintroncoso-web/saucedemo-serenity-bdd.git
+   cd saucedemo-serenity-bdd
+
+2. Comprueba el entorno con java -version y mvn -version.
+
+3. Ejecuta:
+
+   mvn clean verify
+
+   En VS Code también puedes ejecutar clean y luego verify desde
+   Maven → Lifecycle. Para ver el navegador durante la prueba, ejecuta
+   mvn clean verify "-Dheadless.mode=false".
+
+4. Confirma que la salida de Maven indique una prueba ejecutada y
+   BUILD SUCCESS. El resumen de la prueba queda en target/failsafe-reports/.
+
+Reporte y capturas
+Abre target/site/serenity/index.html y selecciona el escenario «Comprar dos
+productos con el usuario estándar». El reporte muestra los pasos ejecutados
+y las capturas. Conserva toda la carpeta del reporte al compartirlo.
+
+En PowerShell puedes abrirlo desde la raíz del proyecto:
+
+   Start-Process .\target\site\serenity\index.html
+
+Ejecución en GitHub Actions
+1. Abre https://github.com/carmintroncoso-web/saucedemo-serenity-bdd/actions.
+2. Selecciona el flujo «Compra SauceDemo con Serenity» y una ejecución exitosa.
+3. Descarga el artefacto evidencia-serenity-saucedemo. Descomprime el archivo
+   y abre index.html dentro de la carpeta del reporte de Serenity.
 
 Archivos principales
-- compra.feature: escenario Gherkin en español.
-- CompraIT.java: suite que descubre el escenario y activa el reporte Serenity.
-- PasosCompra.java: vincula los pasos del escenario con las acciones de la página.
-- PaginaSauceDemo.java: localizadores, acciones y validaciones del flujo.
-- serenity.conf: configuración de Chrome, URL y capturas.
-- .github/workflows/serenity.yml: ejecución y publicación del reporte en Actions.
-
-Publicación de la entrega
-1. Crea en GitHub un repositorio público vacío.
-2. En el directorio del proyecto ejecuta git init -b main, git add . y
-   git commit -m "Automatizar compra SauceDemo con Serenity BDD".
-3. Ejecuta git remote add origin seguido de la URL de tu repositorio
-   y git push -u origin main.
-4. Abre Actions y entra en la ejecución «Compra SauceDemo con Serenity».
-   Descarga el artefacto evidencia-serenity-saucedemo y verifica el resultado
-   antes de compartir los enlaces al repositorio y a la ejecución.
-
+- compra.feature: escenario de compra en Gherkin.
+- CompraIT.java: suite JUnit que ejecuta Cucumber y activa el reporte.
+- PasosCompra.java: definiciones de los pasos del escenario.
+- PaginaSauceDemo.java: acciones y validaciones con Selenium WebDriver.
+- serenity.conf: configuración del navegador y de las capturas.
+- conclusiones.txt: resultado local, hallazgos y alcance de la prueba.
